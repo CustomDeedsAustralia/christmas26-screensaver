@@ -1742,6 +1742,17 @@ class Christmas26:
                 rng.uniform(8, 20) * self.rs, rng.uniform(1.0, 1.9), rng.uniform(0, math.tau),
                 rng.uniform(-3, 5) * self.rs]
 
+    def _unlock(self, *surfaces: pygame.Surface | None) -> None:
+        """Defensively clear any outstanding SDL locks before blitting.
+
+        Some Linux / Wayland pygame paths can leave a surface locked across
+        frames. Unlocking here is harmless when the surface is already free
+        and avoids ``pygame.error: Surfaces must not be locked during blit``.
+        """
+        for surf in surfaces:
+            while surf is not None and surf.get_locked():
+                surf.unlock()
+
     # --------------------------------------------------------------- lighting
 
     def _glass_color(self, win: Win, light: Light) -> tuple[int, int, int]:
@@ -2221,6 +2232,7 @@ class Christmas26:
         f = self.frame
         t = self.t
         light = self.light
+        self._unlock(f, self.bg, self.screen)
         f.blit(self.bg, (0, 0))
 
         if light.night > 0.4:
@@ -2273,6 +2285,7 @@ class Christmas26:
                 self.screen.blit(pygame.transform.smoothscale(f, size), (0, 0))
             else:
                 pygame.transform.scale(f, size, self.screen)
+        self._unlock(f, self.screen)
         pygame.display.flip()
 
     # ------------------------------------------------------------------ loop
