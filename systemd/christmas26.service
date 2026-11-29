@@ -1,0 +1,20 @@
+[Unit]
+Description=HX-C149HAX01.1 Christmas 2026 screensaver
+After=graphical.target
+
+[Service]
+Type=simple
+# The screensaver draws into the desktop user's Wayland session. Change the
+# user name, and the 1000 in XDG_RUNTIME_DIR to the output of "id -u", if yours differ.
+User=pi
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WAYLAND_DISPLAY=wayland-0
+WorkingDirectory=/home/pi/HX-C149HAX01.1-14.5-Screensavers/christmas26
+ExecStart=/home/pi/HX-C149HAX01.1-14.5-Screensavers/christmas26/.venv/bin/python3 /home/pi/HX-C149HAX01.1-14.5-Screensavers/christmas26/christmas26_screensaver.py --fullscreen
+# Raspberry Pi 5: append --fps 60 --detail high to ExecStart.
+# Slower than 30 FPS on a Pi 4: append --render-scale 0.5 to ExecStart.
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
