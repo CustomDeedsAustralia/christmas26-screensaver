@@ -64,7 +64,7 @@ From a terminal on the Pi desktop:
 ```bash
 cd ~/HX-C149HAX01.1-14.5-Screensavers/christmas26
 source .venv/bin/activate
-python3 christmas26_screensaver.py --fullscreen
+python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low --render-scale 0.5
 ```
 
 Press **Esc** or **Q** to quit.
@@ -74,17 +74,18 @@ compositor scaling, and it hides the desktop panel.
 
 ### 3. Pick a performance profile
 
-The defaults are tuned for a Raspberry Pi 4: 30 FPS, `--detail low`, full
-2560×720 rendering.
+On the tested Pi 4, the recommended command is the half-resolution profile
+below. It avoids a full-resolution pygame / SDL surface-lock path seen on
+that hardware and is the safest starting point.
 
 | Hardware | Command |
 |----------|---------|
-| Raspberry Pi 4 (default) | `python3 christmas26_screensaver.py --fullscreen` |
+| Raspberry Pi 4 (recommended) | `python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low --render-scale 0.5` |
 | Raspberry Pi 5 or a PC | `python3 christmas26_screensaver.py --fullscreen --fps 60 --detail high` |
-| 30 FPS fallback | `python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low --render-scale 0.5` |
+| Try full 2560×720 anyway | `python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low` |
 
-The fallback renders 1280×360 and scales it up to the panel. If it still
-drops frames, switch off layers one at a time:
+`--render-scale 0.5` renders 1280×360 and scales it up to the panel. If it
+still drops frames, switch off layers one at a time:
 
 ```bash
 python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low --render-scale 0.5 --no-reflections --no-near-snow

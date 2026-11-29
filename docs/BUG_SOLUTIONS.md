@@ -21,8 +21,9 @@ internal rendering resolution for performance, not the output window size.
 
 ## Raspberry Pi performance
 
-The defaults (30 FPS, `--detail low`, full resolution) target a Pi 4. If
-frames drop, render at half resolution:
+On the tested Pi 4, start with the half-resolution profile below. It is not
+just a performance fallback; it also avoids a full-resolution pygame / SDL
+surface-lock path seen on that hardware:
 
 ```bash
 python3 christmas26_screensaver.py --fullscreen --fps 30 --detail low --render-scale 0.5
